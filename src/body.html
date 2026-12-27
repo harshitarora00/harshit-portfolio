@@ -1,0 +1,115 @@
+<canvas id="sea" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#surface" data-bind="name"></a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#work">Projects</a>
+    <a href="#contact">Contact</a>
+    <button class="dive-link" type="button" data-dive>Free dive</button>
+    <button id="sound" type="button" aria-pressed="false">Sound off</button>
+  </nav>
+</header>
+
+<aside class="gauge" aria-label="Dive depth">
+  <div class="reading"><span id="depth">0</span><small>m</small></div>
+  <div class="zn" id="zone">Surface</div>
+  <div class="meta"><span id="temp">27 °C</span> · <span id="atm">1 atm</span></div>
+  <div class="rule" id="rule"><i id="marker"></i></div>
+</aside>
+
+<main>
+  <section id="surface" data-stop>
+    <div class="hero">
+      <h1 data-bind="name"></h1>
+      <p class="role" data-bind="role"></p>
+      <p class="tag" data-bind="tagline"></p>
+      <div class="actions">
+        <button class="btn primary" type="button" data-dive>Swim it yourself</button>
+        <a class="btn" href="#about">Scroll down</a>
+        <a class="btn" href="#work">See my projects</a>
+      </div>
+      <p class="hint">Take the diver for a swim in 3D, or just scroll to go under.</p>
+    </div>
+  </section>
+
+  <section id="about" data-stop>
+    <div class="panel">
+      <p class="zone-name">Sunlit zone, 40 m</p>
+      <h2>About me</h2>
+      <div id="aboutText"></div>
+      <dl id="facts"></dl>
+      <div class="actions"><button class="btn" type="button" data-dive>Swim it yourself</button></div>
+    </div>
+  </section>
+
+  <section id="education" data-stop>
+    <div class="panel">
+      <p class="zone-name">Sunlit zone, 100 m</p>
+      <h2>Education</h2>
+      <ol class="log" id="eduList"></ol>
+      <h3 class="sub">Certifications</h3>
+      <ul class="certs" id="certList"></ul>
+      <h3 class="sub">Coursework</h3>
+      <p class="course" id="courseList"></p>
+    </div>
+  </section>
+
+  <section id="skills" data-stop>
+    <div class="panel">
+      <p class="zone-name">Twilight zone, 600 m</p>
+      <h2>Skills</h2>
+      <div id="skillList"></div>
+    </div>
+  </section>
+
+  <section id="experience" data-stop>
+    <div class="panel">
+      <p class="zone-name">Twilight zone, 950 m</p>
+      <h2>Experience</h2>
+      <ol class="log" id="expList"></ol>
+    </div>
+  </section>
+
+  <section id="work" data-stop>
+    <div class="work">
+      <header>
+        <p class="zone-name">Midnight zone, 2,400 m</p>
+        <h2>Projects</h2>
+        <p>Move your cursor or finger through the dark to wake the plankton.</p>
+      </header>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section id="contact" data-stop>
+    <div class="panel">
+      <p class="zone-name">Abyssal zone, 4,000 m</p>
+      <h2>Send a message in a bottle</h2>
+      <p>Have a project or a role in mind? I would like to hear about it.</p>
+      <div id="contactList"></div>
+      <div class="actions"><a class="btn primary" href="#surface">Back to the surface</a></div>
+    </div>
+  </section>
+</main>
+
+<div id="dive" tabindex="-1" aria-label="Free dive" hidden>
+  <div class="hud-bar">
+    <button type="button" id="leave">Exit dive</button>
+    <p class="score"><span id="found"></span><span id="pearls"></span></p>
+    <p id="diveDepth"></p>
+    <button type="button" id="diveSound">Sound off</button>
+  </div>
+  <div id="marks"></div>
+  <aside id="card" class="panel" aria-live="polite" hidden>
+    <div class="card-head"><p id="cardPlace" class="zone-name"></p><button type="button" id="closeCard">Close</button></div>
+    <div id="cardBody"></div>
+  </aside>
+  <p id="toast" role="status"></p>
+  <p class="help"><span class="with-keys">Hold and drag to swim, or use W A S D. Space rises, C sinks, Shift goes faster.</span><span class="with-touch">Hold and drag to swim and steer.</span></p>
+  <nav id="places" aria-label="Swim to a section"></nav>
+  <div id="stick" hidden><i></i></div>
+</div>
